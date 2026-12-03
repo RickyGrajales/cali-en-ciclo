@@ -1,0 +1,53 @@
+export function EvidenceTable({heads, rows, caption}: {heads:string[];rows:string[][];caption:string}) {
+  return <div className="table-wrap"><table><caption>{caption}</caption><thead><tr>{heads.map(h=><th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{rows.map(row=><tr key={row[0]}>{row.map((cell,i)=>i === 0 ? <th scope="row" key={i}>{cell}</th> : <td key={i}>{cell}</td>)}</tr>)}</tbody></table></div>;
+}
+export function PostBody({slug}:{slug:string}) {
+  switch(slug) {
+  case "la-pregunta": return <>
+    <h2 id="problema">Planteamiento del problema</h2>
+    <p>En Santiago de Cali, los residuos de hogares y comercios pasan por la recolección, la clasificación y, según el material y la ruta disponible, el aprovechamiento o la disposición final. Cuando se mezclan cartón, empaques y restos de comida en una bolsa, recuperar los materiales se hace más difícil.</p>
+    <blockquote>¿Qué relación existe entre la cantidad de residuos sólidos generados y el nivel de aprovechamiento mediante reciclaje en Santiago de Cali durante el año 2024?</blockquote>
+    <h2 id="justificacion">Justificación</h2><p>Conocer esa relación sirve para decidir dónde concentrar esfuerzos de separación y recuperación. Desde la ingeniería, también permite examinar un proceso que empieza en la vivienda o el comercio y continúa con el trabajo de recicladores y operadores de aseo.</p>
+    <h2 id="objetivos">Objetivos</h2><p><strong>Objetivo general.</strong> Analizar, mediante el método científico y fuentes públicas, la relación entre la generación de residuos sólidos y su aprovechamiento en Santiago de Cali durante 2024.</p>
+    <h3>Objetivos específicos</h3><ol><li>Identificar evidencias documentadas sobre la generación y el aprovechamiento de residuos sólidos en Cali.</li><li>Calcular el porcentaje aprovechado y la proporción sin aprovechamiento reportado a partir de los datos publicados.</li><li>Contrastar la hipótesis con los resultados y proponer mejoras para la separación y el aprovechamiento de materiales.</li></ol>
+    <h2>Evidencias de partida</h2><p>El inventario distrital de puntos críticos de 2023 aporta un antecedente territorial. Para contestar la pregunta cuantitativa usamos las cifras agregadas de 2024 publicadas en la página 16 del informe de Cali Cómo Vamos.</p></>;
+  case "como-investigamos": return <>
+    <h2 id="marco">Marco teórico</h2><dl className="definitions">
+    <dt>Generación de residuos</dt><dd>Cantidad de residuos que se producen en un lugar y un periodo. Adoptamos el total anual que Cali Cómo Vamos usa como referencia en su indicador de aprovechamiento.</dd>
+    <dt>Separación en la fuente</dt><dd>Clasificación de los residuos en el lugar donde se producen. Por ejemplo, una tienda puede mantener el cartón limpio separado de los restos de comida antes de entregarlo.</dd>
+    <dt>Aprovechamiento y reciclaje</dt><dd>El aprovechamiento recupera el valor de materiales descartados. El reciclaje es una de sus vías. El indicador de la fuente también contempla tratamientos como el compostaje, por lo que el porcentaje se presenta como aprovechamiento reportado.</dd>
+    <dt>Punto crítico</dt><dd>Lugar donde se acumulan residuos manejados de forma inadecuada. El inventario distrital de 2023 y el reporte de la calle 25 dan contexto a este concepto.</dd></dl>
+    <h3>Hipótesis del equipo</h3><p>Si se fortalecen la separación en la fuente y la recuperación de materiales reciclables, aumentará la proporción aprovechada, porque esos materiales podrán recuperarse antes de mezclarse con residuos ordinarios.</p>
+    <h2 id="metodologia">Metodología</h2><p>Realizamos un estudio <strong>descriptivo, documental y cuantitativo</strong>. La población de referencia son los residuos sólidos generados en Santiago de Cali durante 2024. La unidad de análisis es la tonelada. La muestra documental reúne cifras agregadas de 2024 y el caso de la calle 25 publicado en 2025.</p>
+    <p>Registramos en una matriz la fuente, el año, el indicador y su valor. Luego comparamos las toneladas generadas y aprovechadas, calculamos el porcentaje y la diferencia con ayuda de una hoja de cálculo o calculadora, y contrastamos esos resultados con la hipótesis. Mantuvimos constantes el año y la ciudad.</p>
+    <h2>Evidencia del proceso</h2><EvidenceTable caption="Matriz de revisión documental · síntesis del apéndice B" heads={["Fuente","Registro","Uso"]} rows={[
+    ["Cali Cómo Vamos, 2025","Cifras anuales de 2024","Comparar toneladas y calcular proporciones."],
+    ["Alcaldía de Cali, 2025","Cuatro puntos intervenidos en la calle 25","Documentar un caso localizado."],
+    ["ASIS 2023, publicado en 2024","Inventario distrital de puntos críticos","Reconocer antecedentes del problema."]]}/>
+    <p>La separación, las rutas de recolección y la participación ciudadana son factores que podrían influir en el resultado. El informe anual aporta el indicador de ciudad. Para medir esos factores se necesitarían registros locales.</p></>;
+  case "calle-25": return <>
+    <h2 id="evidencias">Desarrollo y evidencias</h2><p>El 17 de marzo de 2025, la Alcaldía de Santiago de Cali informó que Emsirva, entidades distritales y empresas de aseo intervinieron cuatro puntos de arrojo clandestino en el corredor de la calle 25, en las comunas 3 y 4.</p>
+    <EvidenceTable caption="Registro del caso según el comunicado de la Alcaldía" heads={["Aspecto","Evidencia documental"]} rows={[["Lugar","Corredor de la calle 25, comunas 3 y 4."],["Intervención","Recuperación de cuatro espacios."],["Materiales encontrados","Residuos de construcción y demolición, residuos voluminosos y residuos mixtos."]]}/>
+    <p>Este caso muestra que en un mismo corredor pueden coincidir materiales que requieren manejos distintos. Sirve para orientar preguntas de campo. Por sí solo no indica cuántas veces ocurre el arrojo ni qué sucede en los demás barrios.</p>
+    <aside className="fieldnote"><strong>Observación local pendiente</strong><p>El apéndice A del Word contiene una ficha sin diligenciar. La visita del equipo debe durar al menos 30 minutos. Las fotografías, los conteos y las conclusiones de campo se podrán incorporar cuando se realice.</p></aside>
+    <h3>Qué registrar durante la visita</h3><ul><li>Fecha, sector, hora de inicio y cierre, clima e integrantes presentes.</li><li>Por intervalo, anotar la cantidad aproximada de bolsas o residuos, el material visible y la presencia de recipientes.</li><li>Describir los cambios con notas y, cuando haya autorización, fotografías. Limitar las conclusiones al lugar y al horario observados.</li></ul>
+    <h3>Consulta comunitaria opcional</h3><p>El apéndice C propone preguntar si hay sitios de acumulación, si las personas conocen cómo separar, con qué frecuencia lo hacen y qué dificulta la entrega. Su aplicación sigue pendiente. Los comentarios voluntarios del blog son un espacio de conversación independiente de esa consulta.</p></>;
+  case "cada-cien-toneladas": return <>
+    <h2 id="resultados">Resultados y análisis</h2><p>Por cada 100 toneladas generadas en 2024, aproximadamente 7,48 figuran como aprovechadas en el indicador de Cali Cómo Vamos. Las otras 92,52 forman la diferencia entre el total y el aprovechamiento reportado.</p>
+    <figure className="source-figure"><img src="/grafico-del-equipo.png" width="1744" height="581" alt="Gráfico de barras. Se reportaron 48.525 toneladas aprovechadas. La diferencia con el total generado fue de 600.481 toneladas."/><figcaption>Gráfico del equipo incluido en el Word, elaborado con datos de Cali Cómo Vamos (2025, p. 16).</figcaption></figure>
+    <EvidenceTable caption="Indicadores de residuos sólidos · Cali, 2024" heads={["Indicador","Valor","Origen"]} rows={[["Total generado","649.006 t","Publicado"],["Aprovechamiento reportado","48.525 t","Publicado"],["Proporción aprovechada","7,48 %","Publicada"],["Sin aprovechamiento reportado","600.481 t","Diferencia calculada"],["Proporción restante","92,52 %","Complemento calculado"]]}/>
+    <h3>Cómo hicimos las cuentas</h3><ul className="calculations"><li>(48.525 ÷ 649.006) × 100 ≈ <strong>7,48 %</strong></li><li>649.006 − 48.525 = <strong>600.481 toneladas</strong></li><li>(600.481 ÷ 649.006) × 100 ≈ <strong>92,52 %</strong></li></ul>
+    <p>La diferencia expresa el volumen sin aprovechamiento reportado en este indicador. Para conocer cuánto de ese volumen era reciclable, llegó a disposición final o tuvo otro destino harían falta registros específicos. Las cifras de ciudad tampoco permiten asignar un porcentaje a un barrio particular.</p></>;
+  case "del-dato-al-barrio": return <>
+    <h2 id="conclusiones">Conclusiones y propuestas</h2><p>La respuesta a la pregunta de investigación es que Cali reportó el aprovechamiento de 48.525 de las 649.006 toneladas generadas en 2024. Quedó una diferencia de 600.481 toneladas respecto al total. El dato dimensiona la brecha y orienta preguntas para el trabajo de campo.</p>
+    <h3>¿Qué pasó con la hipótesis?</h3><p>El equipo considera que la hipótesis tiene apoyo parcial. Resulta razonable estudiar si separar mejor aumenta la recuperación, pero los datos agregados de un año no comparan sectores con diferentes niveles de separación ni miden el efecto de una intervención.</p>
+    <h3>Evidencias que orientan las propuestas</h3><p>El indicador anual permite fijar una referencia de ciudad. La recuperación de cuatro puntos de la calle 25, por su parte, muestra en qué lugares se puede iniciar un seguimiento. Son evidencias de escalas y periodos distintos.</p>
+    <h3>Qué proponemos</h3><ol><li><strong>Enseñar con materiales cotidianos.</strong> Mostrar en colegios y comercios cómo clasificar cartón, envases y residuos orgánicos, y cómo entregarlos.</li>
+    <li><strong>Coordinar la entrega.</strong> Acordar puntos de recolección selectiva con recicladores de oficio y operadores de aseo.</li>
+    <li><strong>Dar seguimiento a los puntos críticos.</strong> Registrar en cada visita fecha, tipo de residuo y cantidad aproximada para reconocer cambios.</li>
+    <li><strong>Mejorar la señalización.</strong> Ubicar recipientes diferenciados donde las personas generan residuos e indicar qué se deposita en cada uno.</li>
+    <li><strong>Comparar sectores.</strong> Observar dos o más sectores en horarios equivalentes durante varios días. Registrar el total y la parte recuperada antes y después de una mejora permitiría evaluar su efecto.</li></ol>
+    <p>Estas acciones quedan planteadas como propuestas para una fase posterior. El proyecto documenta la brecha inicial y deja definidos los próximos registros que el equipo necesita.</p></>;
+  default: return null;
+  }
+}
